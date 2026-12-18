@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --xpp-brand: #2563eb;
+  --xpp-brand-dark: #1d4ed8;
+  --xpp-brand-soft: rgba(37, 99, 235, 0.1);
+
+  --xpp-topbar-bg: #172554;
+  --xpp-bg: #e2e8f0;
+  --xpp-surface: #ffffff;
+  --xpp-surface-subtle: #f1f5f9;
+  --xpp-border: #d8e1ec;
+  --xpp-border-strong: #bcc8d8;
+  --xpp-text: #0f172a;
+  --xpp-text-muted: #475569;
+  --xpp-text-soft: #64748b;
+  --xpp-shadow: 0 4px 12px rgba(15, 23, 42, 0.1), 0 18px 36px -14px rgba(15, 23, 42, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --xpp-brand: #3b82f6;
+    --xpp-brand-dark: #2563eb;
+    --xpp-brand-soft: rgba(59, 130, 246, 0.18);
+
+    --xpp-topbar-bg: #0f172a;
+    --xpp-bg: #0b1120;
+    --xpp-surface: #131c2e;
+    --xpp-surface-subtle: #1c283f;
+    --xpp-border: #24324b;
+    --xpp-border-strong: #334766;
+    --xpp-text: #f1f5f9;
+    --xpp-text-muted: #cbd5e1;
+    --xpp-text-soft: #94a3b8;
+    --xpp-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), 0 22px 42px -12px rgba(0, 0, 0, 0.72);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --xpp-brand: #3b82f6;
+  --xpp-brand-dark: #2563eb;
+  --xpp-brand-soft: rgba(59, 130, 246, 0.18);
+
+  --xpp-topbar-bg: #0f172a;
+  --xpp-bg: #0b1120;
+  --xpp-surface: #131c2e;
+  --xpp-surface-subtle: #1c283f;
+  --xpp-border: #24324b;
+  --xpp-border-strong: #334766;
+  --xpp-text: #f1f5f9;
+  --xpp-text-muted: #cbd5e1;
+  --xpp-text-soft: #94a3b8;
+  --xpp-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), 0 22px 42px -12px rgba(0, 0, 0, 0.72);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--xpp-bg);
+  color: var(--xpp-text);
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.xpp-topbar {
+  background: linear-gradient(90deg, var(--xpp-topbar-bg) 0%, #1e3a8a 100%);
+  color: #f8fafc;
+}
+
+.xpp-subbar {
+  background-color: var(--xpp-surface);
+}
+
+.xpp-rail {
+  background-color: var(--xpp-surface);
+}
+
+.xpp-canvas-stage {
+  background-color: var(--xpp-bg);
+}
+
+.xpp-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.375rem;
+  color: #dbeafe;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.xpp-top-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.xpp-input {
+  background-color: var(--xpp-surface);
+  color: var(--xpp-text);
+  border: 1px solid var(--xpp-border-strong);
+  border-radius: 0.4rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.xpp-input:focus {
+  outline: none;
+  border-color: var(--xpp-brand);
+  box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.22);
+}
+
+.xpp-popover {
+  position: absolute;
+  border-radius: 0.65rem;
+  background-color: var(--xpp-surface);
+  border: 1px solid var(--xpp-border-strong);
+  box-shadow: var(--xpp-shadow);
+  color: var(--xpp-text);
+}
+
+.xpp-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--xpp-text);
+  transition: background-color 120ms ease;
+}
+
+.xpp-menu-item:hover {
+  background-color: var(--xpp-surface-subtle);
+}
+
+/* =====================================================================
+ * Embedded LaTeX Math Typography
+ * ===================================================================== */
+
+.xpp-math {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', Georgia, serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.04em;
+  line-height: 1.25;
+}
+
+.xpp-math-var {
+  font-style: italic;
+}
+
+.xpp-math-num,
+.xpp-math-fn,
+.xpp-math-rm,
+.xpp-math-text,
+.xpp-math-bb {
+  font-style: normal;
+}
+
+.xpp-math-fn {
+  margin: 0 0.12em;
+}
+
+.xpp-math-op {
+  margin: 0 0.16em;
+  font-style: normal;
+}
+
+.xpp-math-sym {
+  font-style: italic;
+}
+
+.xpp-math-bf {
+  font-weight: 700;
+  font-style: normal;
+}
+
+.xpp-math-cal {
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: 1.08em;
+}
+
+.xpp-math-space-sm {
+  display: inline-block;
+  width: 0.2em;
+}
+
+.xpp-math-space-md {
+  display: inline-block;
+  width: 0.5em;
+}
+
+.xpp-math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+
+.xpp-math-frac-num {
+  padding: 0 0.2em 0.1em 0.2em;
+  border-bottom: 1px solid currentColor;
+}
+
+.xpp-math-frac-den {
+  padding: 0.1em 0.2em 0 0.2em;
+}
+
+.xpp-math-sqrt {
+  display: inline-flex;
+  align-items: baseline;
+  margin: 0 0.08em;
+}
+
+.xpp-math-sqrt-body {
+  border-top: 1px solid currentColor;
+  padding: 0 0.15em;
+}
+
+.xpp-math-root-deg {
+  font-size: 0.65em;
+  margin-right: -0.2em;
+}
+
+.xpp-math-sup,
+.xpp-math-sub {
+  font-size: 0.72em;
+  line-height: 0.9;
+}
+
+.xpp-math-subsup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  vertical-align: middle;
+  margin-left: 0.04em;
+}
+
+.xpp-math-bigop {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.16em;
+  line-height: 1;
+}
+
+.xpp-math-bigop-glyph {
+  font-size: 1.32em;
+}
+
+.xpp-math-bigop-top,
+.xpp-math-bigop-bot {
+  font-size: 0.64em;
+}
+
+.xpp-math-matrix-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.15em;
+}
+
+.xpp-math-delim {
+  font-size: 1.4em;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.xpp-math-matrix {
+  border-collapse: collapse;
+  margin: 0 0.15em;
+}
+
+.xpp-math-cell {
+  padding: 0.08em 0.35em;
+  text-align: center;
+}
+
+.xpp-math-overline {
+  text-decoration: overline;
+}
+
+.xpp-math-accent {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.xpp-math-accent-mark {
+  font-size: 0.7em;
+  margin-bottom: -0.35em;
+}
+
+@media print {
+  .xpp-topbar-wrap,
+  .xpp-rail,
+  [data-testid="xpp-ai-drawer"] {
+    display: none !important;
+  }
+
+  .xpp-canvas-stage {
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .xpp-paper-frame {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+  }
+}

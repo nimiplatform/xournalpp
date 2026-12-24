@@ -27,4 +27,4 @@ Take handwritten digital notes, sketch technical diagrams, typeset embedded LaTe
 
 - This local-first web adaptation uses Xournal++ JSON (`.xopp.json`) for portable multi-page notebooks along with SVG, PNG, and browser Print-to-PDF export; native GTK/Poppler binary `.xopp` gzip XML archives and raw system audio file recording are not bundled in the web carrier.
 - Study pages, equations, and review questions drafted by the AI assistant come from your selected Nimi model—review mathematical derivations and notation carefully before using them in exams or publications.
-- Adapted under the GNU General Public License v2.0 (GPL-2.0) from [Xournal++](https://github.com/xournalpp/xournalpp) by the Xournal++ contributors. Report Nimi adaptation issues at [nimiplatform/xournalpp](https://github.com/nimiplatform/xournalpp/issues).
+- Adapted under the GNU General Public License v2.0 (GPL-2.0) from [Xournal++](https://github.com/xournalpp/xournalpp) by the Xournal++ contributors. Report Nimi adaptation issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).
